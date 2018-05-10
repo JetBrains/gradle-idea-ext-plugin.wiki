@@ -170,7 +170,7 @@ using `runConfigurations` a named run configuration can be created, or default s
 # Module level settings
  Only `facets` settings are provided
 ## facets
- Only `SpringFacet` is avaiable
+ Only `SpringFacet` is available
 ### SpringFacet
  Allows to configure Spring context files
 
