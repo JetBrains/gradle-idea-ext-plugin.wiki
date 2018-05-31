@@ -158,7 +158,7 @@ using `runConfigurations` a named run configuration can be created, or default s
  * `String sharedMemoryAddress`
 
 ### Gradle
- * `org.gradle.api.Tasktask` - Gradle task to be executed
+ * `org.gradle.api.Task task` - Gradle task to be executed
 
 ## doNotDetectFrameworks
  Top level method accepting list of frameworks' ids
