@@ -10,11 +10,56 @@ Allows to create TestNG run configurations, very similar to JUnit
  * `String moduleName` - name of Idea module containing tests
  * `Map<String, String> envs` - environment values
 
+ Sample:
+
     runConfigurations {
-      "A Test method"(TestNG) {
+      "Run Test Method"(TestNG) {
         method "my.test.ClassName#methodName"
         moduleName idea.module.name
       }
     }
 
 # Gradle tasks triggers settings
+Intellij IDEA allows to build tasks to multiple phases. Now this binding can be stored in gradle script.
+
+    idea.project.settings {
+      taskTriggers {
+        afterSync tasks.getByName("projects"), tasks.getByName("tasks")
+      }
+    }
+
+Available phases:
+ * `beforeSync` - before each Gradle project sync. **Will NOT be executed on initial import**
+ * `afterSync`  - after each Gradle project sync. **Will BE executed after initial import**,
+ * `beforeBuild` - before project build
+ * `afterBuild` - after project build
+ * `beforeRebuild` - before project re-build
+ * `afterRebuild` - after project re-build
+
+# Delegating Run/Build and Test actions
+This allows to activate delegation of Run/Build or Test actions to Gradle.
+    
+      idea.project.settings {
+        delegateActions {
+          delegateBuildRunToGradle = true // Delegate Run/Build to Gradle
+          testRunner = CHOOSE_PER_TEST    // Test execution: PLATFORM, GRADLE or CHOOSE_PER_TEST
+        }
+      }
+
+# Javac settings of IDEA compiler
+Allows to customize javac used by IDEA to compile, e.g.
+
+    idea.project.settings {
+      compiler {
+        javac {
+          javacAdditionalOptions "-Xmaxwarns 123 -Xdoclint"
+        }
+      }
+    }
+
+Following settings are available:
+* `Boolean preferTargetJDKCompiler` - use compiler of JDK, matching target jdk of a module (if available)
+* `String javacAdditionalOptions` -  additional command line options string
+* `Boolean generateDebugInfo` - generate debug information
+* `Boolean generateDeprecationWarnings` - show warnings information
+* `Boolean generateNoWarnings` - suppress all warnings
