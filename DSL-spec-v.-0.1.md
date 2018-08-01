@@ -42,13 +42,11 @@ Following properties are available for `compiler` configuration object
 
 Following properties are available for `groovyCompiler` configuration object
 
- * `Integer heapSize` - in megabytes
  * `excludes` - allows to exclude some resources from compilation explicitly. 
 
 Sample usage for `groovyCompiler`
  
     groovyCompiler {
-      heapSize = 2048
       excludes {
         file("/path/to/file") // exclude single file
         dir("/path/to/dir", includeSubdirectories = false) // exclude a directory (with recursion flag)
