@@ -23,12 +23,12 @@ Sample
 also, artifacts can be built by Gradle task of type `org.jetbrains.gradle.ext.BuildIdeArtifact`
 
     task buildMyArtifact(type: org.jetbrains.gradle.ext.BuildIdeArtifact) {
-      artifact = idea.project.settings.ideArtifacts["Name of Artifact"]
+      artifact = idea.project.settings.ideArtifacts.ArtifactName
       outputDirectory= new File("Custom output")   // optional, default output dir is "build/ide-artifacts/<artifact_name>"
     }
 
 ## DSL elements
-Each `ideArtifact(name)` can be configured with following methods
+Each artifact can be configured with following methods
  * `directory(String name, Closure config)` - create a directory with `name`, configure directory content with `config`
  * `archive(String name, Closure config)` - create a zip/jar with `name`, configure archive content with `config`
  * `libraryFiles(Configuration configuration)` - copy library classes of dependencies in configuration
