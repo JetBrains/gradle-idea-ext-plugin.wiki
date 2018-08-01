@@ -6,7 +6,7 @@ Sample
 
     idea.project.settings {
       ideArtifacts {
-        artifact("Name of Artifact") {
+        ArtifactName {
           archive("main.jar") {                 // pack stuff into archive
             moduleOutput(idea.module.name)      // module production classes
             dir("META-INF") {
