@@ -39,14 +39,14 @@ Available phases:
 # Delegating Run/Build and Test actions
 This allows to activate delegation of Run/Build or Test actions to Gradle.
 
-      import static org.jetbrains.gradle.ext.ActionDelegationConfig.TestRunner.CHOOSE_PER_TEST
+    import static org.jetbrains.gradle.ext.ActionDelegationConfig.TestRunner.CHOOSE_PER_TEST
 
-      idea.project.settings {
-        delegateActions {
-          delegateBuildRunToGradle = true // Delegate Run/Build to Gradle
-          testRunner = CHOOSE_PER_TEST    // Test execution: PLATFORM, GRADLE or CHOOSE_PER_TEST
-        }
+    idea.project.settings {
+      delegateActions {
+        delegateBuildRunToGradle = true // Delegate Run/Build to Gradle
+        testRunner = CHOOSE_PER_TEST    // Test execution: PLATFORM, GRADLE or CHOOSE_PER_TEST
       }
+    }
 
 # Javac settings of IDEA compiler
 Allows to customize javac used by IDEA to compile, e.g.
