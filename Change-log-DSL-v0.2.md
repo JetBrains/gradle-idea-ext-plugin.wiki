@@ -38,6 +38,7 @@ Available phases:
 
 # Delegating Run/Build and Test actions
 This allows to activate delegation of Run/Build or Test actions to Gradle.
+
       import static org.jetbrains.gradle.ext.ActionDelegationConfig.TestRunner.CHOOSE_PER_TEST
 
       idea.project.settings {
