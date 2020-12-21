@@ -1,3 +1,18 @@
+#### Table of Contents
+##### [Project level settings](#Project-level-settings)
+- [compiler](#compiler)
+- [groovyCompiler](#groovyCompiler)
+- [copyright](#copyright)
+- [runConfigurations](#runConfigurations)
+- [doNotDetectFrameworks](#doNotDetectFrameworks)
+- [taskTriggers](#gradle-tasks-triggers-settings)
+- [delegateActions](#delegating-runbuild-and-test-actions)
+- [ideArtifacts](#ideArtifacts)
+- [encodings](#encoding-settings)
+##### [Module level settings](#Module-level-settings)
+- [packagePrefix](#package-prefix)
+- [facets](#facets)
+
 # Project level settings
 
 Project level settings are an extension to `idea.project` domain object:
@@ -356,12 +371,4 @@ idea {
         }
       }
     }
-    
-
-
-
-
-
-
-
-
+   
