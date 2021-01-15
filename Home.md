@@ -61,6 +61,10 @@ Allows to customize javac used by IDEA to compile, e.g.
       compiler {
         javac {
           javacAdditionalOptions "-Xmaxwarns 123 -Xdoclint"
+          moduleJavacAdditionalOptions = ['some' : '-aaa',
+                                          'some.main' : '-bbb',
+                                          'some.test' : '-ccc',
+                                          'some.core' : '-ddd']
         }
       }
     }
@@ -72,6 +76,7 @@ Following settings are available:
 * `Boolean generateDebugInfo` - generate debug information
 * `Boolean generateDeprecationWarnings` - show warnings information
 * `Boolean generateNoWarnings` - suppress all warnings
+* `Map moduleJavacAdditionalOptions` - a map of module-specific javac parameters (module name to javac parameters string)
 
 ## groovyCompiler
 
