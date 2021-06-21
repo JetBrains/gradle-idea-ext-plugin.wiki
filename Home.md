@@ -255,7 +255,7 @@ also, artifacts can be built by Gradle task of type `org.jetbrains.gradle.ext.Bu
 
     task buildMyArtifact(type: org.jetbrains.gradle.ext.BuildIdeArtifact) {
       artifact = idea.project.settings.ideArtifacts.ArtifactName
-      outputDirectory= new File("Custom output")   // optional, default output dir is "build/ide-artifacts/<artifact_name>"
+      outputDirectory = file("Custom output")   // optional, default output dir is "build/ide-artifacts/<artifact_name>"
     }
 
 ### Idea Artifacts DSL elements
