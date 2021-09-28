@@ -9,9 +9,12 @@
 - [delegateActions](#delegating-runbuild-and-test-actions)
 - [ideArtifacts](#ideArtifacts)
 - [encodings](#encoding-settings)
+
 ##### [Module level settings](#Module-level-settings)
 - [packagePrefix](#package-prefix)
 - [facets](#facets)
+
+##### [IDEA project files post processing](#idea-project-files-post-processing-1)
 
 # Project level settings
 
@@ -376,4 +379,33 @@ idea {
         }
       }
     }
-   
+
+# IDEA project files post processing
+
+This section describes advanced functionality. Use it only as your last resort.
+A callback can be used to post process an IDEA project file after the sync process has finished. To achieve this, if any callbacks are registered using APIs described below, a special task `processIdeaSettings` will be called after import. It will perform the callbacks providing file paths or content to be updated.
+For `iml` files to exist and be modifiable, `Generate *.iml files...` checkbox must be set to true in Gradle settings (`File | Settings | Build, Execution, Deployment | Build Tools | Gradle`)
+
+### Project level files (`.idea` directory)
+
+* `withIDEADir(callback)` - callback will receive file pointing to `.idea` directory
+* `withIDEAFileXml(relativeFilePath, callback) - callback will receive instance of [XmlProvider](https://docs.gradle.org/current/javadoc/org/gradle/api/XmlProvider.html) pointing to an xml file with `relativeFilePath` relative to `.idea` directory
+
+      idea.project.settings {
+          withIDEADir { File dir ->
+            println("Callback 1 executed with: " + dir.absolutePath)         
+          }
+          
+          withIDEAFileXml("vcs.xml") { XmlProvider p ->
+            p.asNode().component
+            .find { it.@name == 'VcsDirectoryMappings' }
+            .mapping.@vcs = 'Git'
+          }
+    }
+
+
+
+### Module level files (`*.iml`)
+
+* `withModuleFile(callback)` / `withModuleXml(callback)` - callback to process parent module files for gradle project (rarely needed)
+* `withModuleFile(sourceSet, callback)` / `withModuleXml(sourceSet, callback)` - callback to process module file for specific source set (main, test, etc.). `...File` version callback will receive module file, `...Xml` callback will receive instance of [XmlProvider](https://docs.gradle.org/current/javadoc/org/gradle/api/XmlProvider.html)
