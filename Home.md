@@ -389,7 +389,7 @@ For `iml` files to exist and be modifiable, `Generate *.iml files...` checkbox m
 ### Project level files (`.idea` directory)
 
 * `withIDEADir(callback)` - callback will receive file pointing to `.idea` directory
-* `withIDEAFileXml(relativeFilePath, callback) - callback will receive instance of [XmlProvider](https://docs.gradle.org/current/javadoc/org/gradle/api/XmlProvider.html) pointing to an xml file with `relativeFilePath` relative to `.idea` directory
+* `withIDEAFileXml(relativeFilePath, callback)` - callback will receive instance of [XmlProvider](https://docs.gradle.org/current/javadoc/org/gradle/api/XmlProvider.html) pointing to an xml file with `relativeFilePath` relative to `.idea` directory
 
       idea.project.settings {
           withIDEADir { File dir ->
