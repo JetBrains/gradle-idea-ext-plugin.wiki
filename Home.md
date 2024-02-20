@@ -393,7 +393,7 @@ For `iml` files to exist and be modifiable, `Generate *.iml files...` checkbox m
 
       idea.project.settings {
           withIDEADir { File dir ->
-            println("Callback 1 executed with: " + dir.absolutePath)         
+            println("Callback 1 executed with: " + dir.absolutePath)
           }
           
           withIDEAFileXml("vcs.xml") { XmlProvider p ->
@@ -401,7 +401,7 @@ For `iml` files to exist and be modifiable, `Generate *.iml files...` checkbox m
             .find { it.@name == 'VcsDirectoryMappings' }
             .mapping.@vcs = 'Git'
           }
-    }
+      }
 
 
 
